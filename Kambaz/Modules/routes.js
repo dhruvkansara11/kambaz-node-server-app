@@ -1,39 +1,33 @@
 import ModulesDao from "../Modules/dao.js";
+
 export default function ModulesRoutes(app, db) {
   const dao = ModulesDao(db);
-  const findModulesForCourse = (req, res) => {
-    const { courseId } = req.params;
-    const modules = dao.findModulesForCourse(courseId);
-    //console.log("in routes: ", courseId, ": ", modules);
+
+  // GET modules
+  app.get("/api/courses/:cid/modules", async (req, res) => {
+    const { cid } = req.params;
+    const modules = await dao.findModulesForCourse(cid);
     res.json(modules);
-  };
+  });
 
-  const createModuleForCourse = (req, res) => {
-    const { courseId } = req.params;
-    const module = {
-      ...req.body,
-      course: courseId,
-    };
-    const newModule = dao.createModule(module);
-    console.log("newmodule in server: ", newModule);
-    res.send(newModule);
-  };
+  // CREATE module
+  app.post("/api/courses/:cid/modules", async (req, res) => {
+    const { cid } = req.params;
+    const newModule = await dao.createModule(cid, req.body);
+    res.json(newModule);
+  });
 
-  const deleteModuleForCourse = (req, res) => {
-    const { moduleId } = req.params;
-    const status = dao.deleteModule(moduleId);
-    res.send(status);
-  };
+  // UPDATE module
+  app.put("/api/courses/:cid/modules/:moduleId", async (req, res) => {
+    const { cid, moduleId } = req.params;
+    const updated = await dao.updateModule(cid, moduleId, req.body);
+    res.json(updated);
+  });
 
-  const updateModule = (req, res) => {
-    const { moduleId } = req.params;
-    const moduleUpdates = req.body;
-    const status = dao.updateModule(moduleId, moduleUpdates);
-    res.send(status);
-  };
-
-  app.put("/api/modules/:moduleId", updateModule);
-  app.delete("/api/modules/:moduleId", deleteModuleForCourse);
-  app.post("/api/courses/:courseId/modules", createModuleForCourse);
-  app.get("/api/courses/:courseId/modules", findModulesForCourse);
+  // DELETE module
+  app.delete("/api/courses/:cid/modules/:moduleId", async (req, res) => {
+    const { cid, moduleId } = req.params;
+    const status = await dao.deleteModule(cid, moduleId);
+    res.json(status);
+  });
 }

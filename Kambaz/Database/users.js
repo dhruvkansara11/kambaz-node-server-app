@@ -21,7 +21,7 @@ export default [
     "lastName": "Kansara",
     "email": "dhruv@hogwarts.com",
     "dob": "2000-06-15",
-    "role": "TA",
+    "role": "ADMIN",
     "loginId": "001234562D",
     "section": "S101",
     "lastActivity": "2020-10-02",
